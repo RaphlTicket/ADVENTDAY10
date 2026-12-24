@@ -215,6 +215,57 @@ figcaption {
     transition: transform 0.4s ease;
 }
 
-.polaroid {
-    transform:  rotateY(30deg);
+.radio {
+  color: white;
+  position: relative;
+  width: 400px;
+  height: 180px;
+  border: 20px solid transparent;
+  border-bottom-width: 40px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+  background:
+    linear-gradient(rgb(0, 0, 0), rgb(0, 0, 0)) padding-box,
+    linear-gradient(180deg, rgb(68, 66, 70), rgb(30, 29, 32)) border-box;
+}
+
+
+.antenna {
+    z-index: -1;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+    position: absolute;
+    bottom: 100%;
+    right:40%
+    left: 60px;
+    width: 10px;
+    height:150px;
+    background: rgb(54,53,55) ;
+    transform-origin: bottom center;
+    
+}
+
+.antenna::before {
+    content: "";
+    box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+    position: absolute;
+    top: -8px;
+    left:50%;
+    width: 20px;
+    height:20px;
+    background: rgb(29,28,30);
+    transform: translateX(-50%);
+}
+
+.antenna::after{
+    content:"";
+    box-shadow: 0 4px 12px rgba(0,0,0,0.75);
+    position: absolute;
+    top: 90px;
+    left:50%;
+    width: 20px;
+    height:40px;
+    background:rgb(34, 33, 35);
+    transform: translateX(-50%)
 }
