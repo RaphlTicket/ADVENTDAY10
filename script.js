@@ -1,19 +1,43 @@
-const file = document.getElementById('file');
 const audio = document.getElementById('audio');
 const canvas = document.getElementById('canvas');
 const ctx = canvas.getContext('2d');
 const trackName = document.getElementById('trackName');
+const prevBtn = document.getElementById('prevBtn')
+const nextBtn = document.getElementById('nextBtn')
 
-file.onchange = () => {
-    if (!file.files.length) return;
-    audio.src= URL.createObjectURL(file.files[0]);
-};
+const playlist = [
+    {title: 'Glue Song', src='Chloe.mp3'},
+    {title: 'Pagtingin', src='CJ.mp3'},
+    {title: 'Merry Christmas, Please Dont Call', src='Me.mp3'},
+    {title: 'Abyss', src='Clif.mp3'},
+    {title: 'When the Chips are Down', src='Ignis.mp3'},
+    {title: 'Writing on The Wall', src='Akio.mp3'}
+];
+
 
 let audioCtx;
 let analyzer;
 let data;
-let currentUrl;
+let currentTrack = 0;
 
+function loadTrack(index, shouldPlay = false) {
+    currentTrack = (index + playlist.length) % playlist.length;
+    const track = playlist[currentTrack];
+    audio.src  = track.src;
+    trackName.textContent = track.title;
+
+    if (shouldPlay){
+        audio.play;
+    }
+}
+
+prevBtn.addEventListener('click',()=> {
+    loadTrack(currentTrack - 1, !audio.paused)
+});
+
+nextvBtn.addEventListener('click',()=> {
+    loadTrack(currentTrack + 1, true)
+});
 audio.onplay = () => { 
     if (!audioCtx) { 
         audioCtx = new AudioContext();

@@ -24,12 +24,17 @@
         <section>
             <div class="radio">
                 <div class="antenna" aria-hidden="true"></div>
-                <h2 style="text-align: center;">OUR FAVORITE SONGS!</h2>
-                <p>Now playing : <span id="trackName">No song selected</span></p>
-                
-                <canvas id="canvas" width="460" height="300"></canvas>
-                <br>
-                <script src="script.js"></script>
+                <h3 style="text-align: center;">OUR FAV SONGS!</h3>
+                <div class="radio-screen">
+                    <canvas id="canvas" width="350" height="80"></canvas>
+                    <p class="nowPlaying">Currently playing<span id="trackName"> Name</span></p>
+                </div>
+
+                <audio id="audio"></audio>
+                <div class="radio-controls">
+                    <button type="button" id="prevBtn">Prev</button>
+                    <button type="button" id="nextBtn">Next</button>
+                </div>
             </div>
         </section>
 
@@ -81,6 +86,6 @@
     <footer>
         <p>made with lots of love by raph w/ the help of the advent tut!</p>
     </footer>
-
+    <script src="script.js"></script>
 </body>
 </html>

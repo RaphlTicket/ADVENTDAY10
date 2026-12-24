@@ -219,9 +219,9 @@ figcaption {
   color: white;
   position: relative;
   width: 400px;
-  height: 180px;
+  height: 200px;
   border: 20px solid transparent;
-  border-bottom-width: 40px;
+  border-bottom-width: 30px;
   margin-left: auto;
   margin-right: auto;
   margin-bottom: auto;
@@ -268,4 +268,55 @@ figcaption {
     height:40px;
     background:rgb(34, 33, 35);
     transform: translateX(-50%)
+}
+
+#prevBtn,
+#nextBtn,#playBtn {
+    background-color: #ffffff;
+    color: #0e0425;
+    border: 2px solid #b8d8ee;
+    padding: 4px 12px;
+    font-family: 'Goudy Bookletter 1911', serif;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#prevBtn:hover,
+#nextBtn:hover {
+    background-color: #b8d8ee;
+    color: #060322;
+}
+
+.radio-controls {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12 px;
+}   
+
+.radio-screen{
+    position: relative;
+    width: fit-content;
+    margin-inline: auto;
+}
+
+#canvas {
+    display: block;
+}
+
+.nowPlaying {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    margin:0;
+    z-index:1;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+* {
+    border: 2px solid red;
 }
