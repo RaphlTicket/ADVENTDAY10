@@ -237,7 +237,7 @@ figcaption {
     box-shadow: 0 4px 12px rgba(0,0,0,0.75);
     position: absolute;
     bottom: 100%;
-    right:40%
+    right:40%;
     left: 60px;
     width: 10px;
     height:150px;
