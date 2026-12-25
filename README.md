@@ -10,3 +10,6 @@ to be that files not being standard MP3 files. I then followed its guide and con
 
 HOW TO USE?
 Like all of the other projects, Go to deployments, press github-pages, press the link attached, and check desk 2!
+
+PREVIEW
+<img width="1197" height="836" alt="image" src="https://github.com/user-attachments/assets/65a7b55d-f021-4597-a677-6a055379634a" />
