@@ -276,6 +276,7 @@ figcaption {
 }
 
 .radio-screen{
+    margin-top: 40px; 
     position: relative;
     width: fit-content;
     margin-inline: auto;
