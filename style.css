@@ -220,7 +220,7 @@ figcaption {
   position: relative;
   width: 400px;
   height: 200px;
-  border: 20px solid transparent;
+  border: 10px solid transparent;
   border-bottom-width: 30px;
   margin-left: auto;
   margin-right: auto;
@@ -265,36 +265,15 @@ figcaption {
     top: 90px;
     left:50%;
     width: 20px;
-    height:40px;
+    height:80px;
     background:rgb(34, 33, 35);
     transform: translateX(-50%)
 }
 
-#prevBtn,
-#nextBtn,#playBtn {
-    background-color: #ffffff;
-    color: #0e0425;
-    border: 2px solid #b8d8ee;
-    padding: 4px 12px;
-    font-family: 'Goudy Bookletter 1911', serif;
-    font-weight: bold;
-    cursor: pointer;
+.radio h3 {
+    margin: -2px 0 26px;
+    text-align: center;
 }
-
-#prevBtn:hover,
-#nextBtn:hover {
-    background-color: #b8d8ee;
-    color: #060322;
-}
-
-.radio-controls {
-    position: absolute;
-    bottom: -24px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 12 px;
-}   
 
 .radio-screen{
     position: relative;
@@ -306,9 +285,10 @@ figcaption {
     display: block;
 }
 
+
 .nowPlaying {
     position: absolute;
-    bottom: 15px;
+    top: -25px;
     left: 50%;
     transform: translateX(-50%);
     margin:0;
@@ -317,6 +297,36 @@ figcaption {
     white-space: nowrap;
 }
 
+
+.songDuration, .currentTime {
+    position: absolute;
+    top: -5px;
+    transform: translateX(-50%);
+    margin:0;
+    z-index:1;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.songDuration {
+    left: 60%;
+}
+
+.currentTime {
+    right: 50%;
+}
+.radio-controls {
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    margin: 0;
+    cursor: pointer;
+    border: none;
+}
+
 * {
-    border: 2px solid red;
+    outline: 1px solid red;
 }

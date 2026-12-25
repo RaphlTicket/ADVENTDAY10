@@ -1,103 +1,90 @@
-const audio = document.getElementById('audio');
-const canvas = document.getElementById('canvas');
-const ctx = canvas.getContext('2d');
-const trackName = document.getElementById('trackName');
-const prevBtn = document.getElementById('prevBtn')
-const nextBtn = document.getElementById('nextBtn')
 
-const playlist = [
-    {title: 'Glue Song', src='Chloe.mp3'},
-    {title: 'Pagtingin', src='CJ.mp3'},
-    {title: 'Merry Christmas, Please Dont Call', src='Me.mp3'},
-    {title: 'Abyss', src='Clif.mp3'},
-    {title: 'When the Chips are Down', src='Ignis.mp3'},
-    {title: 'Writing on The Wall', src='Akio.mp3'}
+/* tut from yt below, old audio visualizer above, dont forget to combine both later on note to self*/
+
+let currentMusic = 0;
+
+const audio = document.querySelector('audio');
+
+
+const trackName = document.querySelector('#trackName');
+const currentTime = document.querySelector('.currentTime');
+const songDuration = document.querySelector('.songDuration');
+const playBtn = document.querySelector('.playBtn');
+const prevBtn = document.querySelector('.prevBtn');
+const nextBtn = document.querySelector('.nextBtn');
+
+
+let songs = [
+    {trackName: 'Glue Song', src:'Chloe.mp3'},
+    {trackName: 'Pagtingin', src:'CJ.mp3'},
+    {trackName: 'Merry Christmas, Please Dont Call', src:'Me.mp3'},
+    {trackName: 'Abyss', src:'Clif.mp3'},
+    {trackName: 'When the Chips are Down', src:'Ignis.mp3'},
+    {trackName: 'Writing on The Wall', src:'Akio.mp3'}
 ];
 
+const setMusic = (i) => {
+    const song = songs[i];
+    currentMusic= i;
+    audio.src = song.src;
 
-let audioCtx;
-let analyzer;
-let data;
-let currentTrack = 0;
-
-function loadTrack(index, shouldPlay = false) {
-    currentTrack = (index + playlist.length) % playlist.length;
-    const track = playlist[currentTrack];
-    audio.src  = track.src;
-    trackName.textContent = track.title;
-
-    if (shouldPlay){
-        audio.play;
-    }
+    trackName.textContent = song.trackName;
+    currentTime.textContent ='00:00';
 }
 
-prevBtn.addEventListener('click',()=> {
-    loadTrack(currentTrack - 1, !audio.paused)
+audio.addEventListener('loadedmetadata',() => {
+    songDuration.textContent = formatTime(audio.duration);
 });
 
-nextvBtn.addEventListener('click',()=> {
-    loadTrack(currentTrack + 1, true)
+audio.addEventListener('timeupdate',() => {
+    currentTime.textContent = formatTime(audio.currentTime);
 });
-audio.onplay = () => { 
-    if (!audioCtx) { 
-        audioCtx = new AudioContext();
 
-        const source = audioCtx.createMediaElementSource(audio); 
-        analyzer = audioCtx.createAnalyser();
+playBtn.addEventListener('click',() => {
+    if (audio.paused) {
+        audio.play();
+        playBtn.textContent = 'Pause';
 
-        source.connect(analyzer); 
-        analyzer.connect(audioCtx.destination); 
-        analyzer.fftSize = 1024; 
-        analyzer.smoothingTimeConstant = 0.2;
-        data = new Uint8Array(analyzer.frequencyBinCount); 
-        
-        draw();
-    }
-
-    audioCtx.resume();
-};
-
-function draw() { 
-    requestAnimationFrame(draw);
-
-    analyzer.getByteFrequencyData(data);
-
-    ctx.clearRect(0, 0, canvas.width, canvas.height); 
-    const barWidth = canvas.width / data.length; 
-    ctx.fillStyle = 'white';
-
-    centerX = canvas.width / 2;
-    centerY = canvas.height / 2;
-
-    for (let i = 0; i < data.length; i++) { 
-
-        const progress = i / (data.length - 1);
-        const tilt = Math.pow(1- progress, 4) * 0.75 + 0.25;
-        const heightScale = 0.4;
-
-        const normalized =  (data[i] /255) * tilt;
-        const height = normalized * canvas.height * heightScale;
-        const y = centerY - height;
-        const fullHeight = height * 2;
-        const w = Math.max(1, barWidth - 1);
-        
-        ctx.fillRect(centerX + i * barWidth, y, w, fullHeight); 
-        ctx.fillRect(centerX - (i + 1) * barWidth, y, w, fullHeight);
-
+    } else {
+        audio.pause();
+        playBtn.textContent = 'Play';
     }
 }
+)
 
+prevBtn.addEventListener('click', () => {
+    const prevIndex = (currentMusic - 1 + songs.length) % songs.length;
+    setMusic(prevIndex);
+    audio.play();
+    playBtn.textContent = 'Pause';
+});
 
+nextBtn.addEventListener('click', () => {
+    const nextIndex = (currentMusic + 1) % songs.length;
+    setMusic(nextIndex);
+    audio.play();
+    playBtn.textContent = 'Pause';
+});
 
-file.onchange = () => {
-  if (!file.files.length) return;
+audio.addEventListener('ended', () => {
+    nextBtn.click();
+});
 
-  const uploadedFile = file.files[0];
+setMusic(0);
 
-  if (currentUrl) URL.revokeObjectURL(currentUrl);
-  currentUrl = URL.createObjectURL(uploadedFile);
-  audio.src = currentUrl;
+const formatTime = (time) => {
+    if (!Number.isFinite(time)) return '00:00';
+    let min = Math.floor(time / 60);
+    if (min<10){
+        min = '0${min}'
+    }
 
-  trackName.textContent = uploadedFile.name.replace(/\.[^/.]+$/, '');
+    let sec = Math.floor(time % 60);
+    if (sec < 10) {
+        sec = '0${sec}';
+    }
+
+    return '${min} : ${sec}';
 };
+
 

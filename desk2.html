@@ -25,15 +25,19 @@
             <div class="radio">
                 <div class="antenna" aria-hidden="true"></div>
                 <h3 style="text-align: center;">OUR FAV SONGS!</h3>
+                <audio src="" id="audio"></audio>
+
                 <div class="radio-screen">
-                    <canvas id="canvas" width="350" height="80"></canvas>
-                    <p class="nowPlaying">Currently playing<span id="trackName"> Name</span></p>
+                    <canvas id="canvas" width="380" height="60"></canvas>
+                    <p class="nowPlaying">Currently playing: <span id="trackName"> Name</span></p>
+                    <span class ="currentTime">00:00</span>
+                    <span class ="songDuration">00:00</span>
                 </div>
 
-                <audio id="audio"></audio>
                 <div class="radio-controls">
-                    <button type="button" id="prevBtn">Prev</button>
-                    <button type="button" id="nextBtn">Next</button>
+                    <button class="prevBtn">Prev</button>
+                    <button class="playBtn">Play</button>
+                    <button class="nextBtn">Next</button>
                 </div>
             </div>
         </section>
